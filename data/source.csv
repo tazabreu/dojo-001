@@ -1,0 +1,37 @@
+row_id,symbol,exchange,currency,timestamp,date,time,price,volume,notes
+1,AAPL,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"189.2","1000",timestamp has no offset (assume America/New_York)
+2, aapl ,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"189.20","",duplicate key; volume missing; symbol casing/whitespace
+3,AAPL,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"189,20","900",duplicate key; comma decimal
+4,AAPL,NASDAQ,USD,2026-01-29T09:31:00-05:00,2026-01-29,09:31:00,"189.35","1100",timestamp with explicit offset (-05:00)
+5,AAPL,NASDAQ,USD,2026-01-29T14:31:00Z,2026-01-29,09:31:00,"189.35","1100",same instant as row 4 (UTC form); redundant date/time inconsistent with timestamp
+6,MSFT,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"401.10","2000",baseline valid row
+7,MSFT,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"401.1","2_000",duplicate key; volume uses underscore
+8,msft,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"401.10","N/A",duplicate key; invalid volume token
+9,TSLA,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"245,10","500",comma decimal
+10,TSLA,NASDAQ,USD,2026-01-29 09:31:00,2026-01-29,09:31:00,"245.15","-10",invalid negative volume
+11,TSLA,NASDAQ,USD,2026-01-29 09:32:00,2026-01-29,09:32:00,"","550",missing price -> quarantine
+12,NVDA,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"616.005","700",high precision price
+13,NVDA,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"616.01","700",duplicate key; lower precision price
+14,AMZN,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"156.70","3000",baseline valid row
+15,AMZN,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"156.700","",duplicate key; volume missing; higher precision price
+16,GOOGL,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"141.23","1200",baseline valid row
+17,GOOGL,NASDAQ,USD,2026-01-29 09:31:00,2026-01-29,09:31:00,"141.2a","1250",invalid price token -> quarantine
+18,META,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"390.00","800",baseline valid row
+19,META,NASDAQ,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"390.00","800",exact duplicate row -> dedupe
+20,BRK.B,NYSE,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"364.50","150",symbol includes dot
+21,BRK.B,NYSE,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"364.5","150",duplicate key; different precision
+22,JPM,NYSE,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"171.80","600",baseline valid row
+23,JPM,NYSE,usd,2026-01-29 09:31:00,2026-01-29,09:31:00,"171.85","610",currency casing inconsistent
+24,V,NYSE,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"265.40","400",baseline valid row
+25,V,NYSE,USD,2026/01/29 09:31:00,2026-01-29,09:31:00,"265.50","410",timestamp format uses slashes
+26,TSM,NYSE,TWD,2026-01-29 09:30:00,2026-01-29,09:30:00,"114.20","900",non-USD currency
+27,TSM,NYSE,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"114.20","900",duplicate key; inconsistent currency
+28,IBM,NYSE,USD,2026-01-29 09:30:00,2026-01-29,09:30:00,"165.00","0",edge case: zero volume allowed (your decision)
+29,,NYSE,USD,2026-01-29 09:31:00,2026-01-29,09:31:00,"165.10","100",missing symbol -> quarantine
+30,ORCL,NYSE,USD,,2026-01-29,09:32:00,"106.30","1000",missing timestamp -> quarantine
+31,ORCL,NYSE,USD,2026-01-29 09:32:00,2026-01-29,09:32:00,"106.30","1000",baseline valid row
+32,ORCL,NYSE,USD,2026-01-29 09:32:00,2026-01-29,09:32:00,"106.3","1000",duplicate key; different precision
+33,AAPL,NASDAQ,USD,2026-01-29 09:33:00,2026-01-29,09:33:00,"189.50","1 200",volume has space separator
+34,AAPL,NASDAQ,USD,2026-01-29 09:34:00,2026-01-29,09:34:00,"189.60","1200 ",volume trailing whitespace
+35,MSFT,NASDAQ,USD,2026-01-29 09:31:00,2026-01-29,09:31:00,"401.25","2100",baseline valid row
+36,MSFT,NASDAQ,USD,2026-01-29T09:31:00-05:00,2026-01-29,09:31:00,"401.25","2100",same instant as row 35 if row 35 assumed NY; potential duplicate after normalization
