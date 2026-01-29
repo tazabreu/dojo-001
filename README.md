@@ -21,7 +21,7 @@ This repository contains **instructions only**.
 
 ---
 
-## Agenda (60 minutes, 10–40–10)
+## Agenda (60 minutes)
 
 - **10 min** — Intro + instructions
   - AI-first PDLC framing + Agent Mode workflow
